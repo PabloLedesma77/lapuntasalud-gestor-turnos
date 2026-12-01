@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaPuntaSALUD | Inicio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="inicio">
+    <header class="navbar">
+        <a href="index.html" class="nav-marca">
+            <div class="logo-icono">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M12 2v20M2 12h20" stroke="#38bdf8"/>
+                    <circle cx="12" cy="12" r="9" stroke="#f59e0b" stroke-width="1.5"/>
+                </svg>
+            </div>
+            <div>
+                <span class="marca-titulo">LaPunta<strong>SALUD</strong></span>
+                <span class="marca-subtitulo">San Luis · Gestión Clínica Integral</span>
+            </div>
+        </a>
+
+        <nav class="nav-menu" aria-label="Menú principal">
+            <ul>
+                <li><a href="index.html" class="nav-link activo">Inicio</a></li>
+
+                <li class="nav-item-drop">
+                    <a href="turnos.html" class="nav-link">Turnos y Agenda <span class="flecha-drop">▾</span></a>
+                    <div class="dropdown-menu">
+                        <a href="turnos.html#form-turno">+ Nuevo Turno <small>Registrar reserva y emitir ticket</small></a>
+                        <div class="dropdown-sep"></div>
+                        <a href="turnos.html?tiempo=hoy">Turnos de Hoy <small>Pacientes agendados en la fecha</small></a>
+                        <a href="turnos.html?estado=Pendiente">Pendientes de Confirmar <small>Citas aguardando validación</small></a>
+                        <a href="turnos.html">Agenda Completa <small>Todos los turnos registrados</small></a>
+                    </div>
+                </li>
+
+                <li class="nav-item-drop">
+                    <a href="especialistas.html" class="nav-link">Especialistas <span class="flecha-drop">▾</span></a>
+                    <div class="dropdown-menu">
+                        <a href="especialistas.html">Cartilla Completa <small>Todos los profesionales y consultorios</small></a>
+                        <div class="dropdown-sep"></div>
+                        <a href="especialistas.html?grupo=medicos">Consultorios Médicos <small>Clínica, Neurología, Cirugía y más</small></a>
+                        <a href="especialistas.html?grupo=enfermeria">Enfermería y Prácticas <small>Inyectables, curaciones y controles</small></a>
+                        <a href="especialistas.html#nomenclador">Nomenclador de Precios <small>Aranceles y cotizador por cobertura</small></a>
+                    </div>
+                </li>
+
+                <li class="nav-item-drop">
+                    <a href="pacientes.html" class="nav-link">Pacientes <span class="flecha-drop">▾</span></a>
+                    <div class="dropdown-menu">
+                        <a href="pacientes.html">Padrón de Pacientes <small>Listado general e historial clínico</small></a>
+                        <a href="pacientes.html?focus=buscar">Buscar por DNI <small>Consulta rápida de ficha</small></a>
+                    </div>
+                </li>
+
+                <li><a href="estadisticas.html" class="nav-link">Estadísticas y Caja</a></li>
+                <li><a href="turnos.html#form-turno" class="nav-cta">+ Reservar Turno</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-usuario">
+            <input type="search" id="buscador-global" class="buscador-global" placeholder="Buscar DNI o apellido..." aria-label="Búsqueda rápida">
+            <div class="reloj-box">
+                <span id="fecha-actual">--/--/----</span>
+                <strong id="reloj-actual">00:00 ART</strong>
+            </div>
+            <div class="user-menu-wrap">
+                <button type="button" class="avatar-admin" aria-label="Menú de recepción">AD</button>
+                <div class="user-dropdown">
+                    <strong>Recepción Central</strong>
+                    <p>Conexión activa · Base clínica en línea</p>
+                    <a href="estadisticas.html" class="btn-mini-panel">Ver cierre de caja →</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor-app">
+        <section class="banner-operaciones">
+            <div class="banner-info">
+                <div class="estado-sistema">
+                    <span class="punto-verde"></span> Recepción Activa · Agenda Sincronizada
+                </div>
+                <h1>Centro de Operaciones Clínicas</h1>
+                <p>Seguimiento diario de atención médica, enfermería, confirmación de turnos y movimientos de caja.</p>
+                <h6>Av. Serrana · La Punta, San Luis</h6>
+            </div>
+            <img
+                src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=700&q=80"
+                alt="Recepción clínica LaPuntaSALUD"
+                class="banner-imagen"
+            >
+        </section>
+
+        <section aria-labelledby="titulo-kpis">
+            <h2 id="titulo-kpis" class="titulo-seccion-oculto">Resumen Operativo</h2>
+            <div class="grid-kpis">
+                <a href="turnos.html" class="kpi-card kpi-clicable borde-azul">
+                    <div>
+                        <span class="kpi-label">Turnos Registrados</span>
+                        <strong id="kpi-total" class="kpi-numero">0</strong>
+                        <span id="kpi-total-detalle" class="kpi-detalle">Cargando detalle...</span>
+                    </div>
+                    <div class="kpi-badge-icon azul">📅</div>
+                </a>
+
+                <a href="turnos.html?estado=Pendiente" class="kpi-card kpi-clicable borde-ambar">
+                    <div>
+                        <span class="kpi-label">Pendientes de Confirmar</span>
+                        <strong id="kpi-pendientes" class="kpi-numero">0</strong>
+                        <span id="kpi-pendientes-detalle" class="kpi-detalle">Sin citas pendientes</span>
+                    </div>
+                    <div class="kpi-badge-icon ambar">⏳</div>
+                </a>
+
+                <a href="turnos.html?estado=Confirmado" class="kpi-card kpi-clicable borde-verde">
+                    <div>
+                        <span class="kpi-label">Confirmados / Atendidos</span>
+                        <strong id="kpi-confirmados" class="kpi-numero">0</strong>
+                        <span id="kpi-efectividad" class="kpi-detalle">0% de asistencia efectiva</span>
+                    </div>
+                    <div class="kpi-badge-icon verde">✅</div>
+                </a>
+
+                <a href="estadisticas.html" class="kpi-card kpi-clicable borde-violeta">
+                    <div>
+                        <span class="kpi-label">Caja Validada</span>
+                        <strong id="kpi-recaudado" class="kpi-numero">$0</strong>
+                        <span id="kpi-recaudado-detalle" class="kpi-detalle">Proyectado pendiente: $0</span>
+                    </div>
+                    <div class="kpi-badge-icon violeta">💰</div>
+                </a>
+            </div>
+        </section>
+
+        <section class="panel-oscuro">
+            <div class="panel-header wrap">
+                <div>
+                    <h2>Próximos Turnos Activos</h2>
+                    <p>Citas pendientes y confirmadas ordenadas por fecha y horario de atención</p>
+                </div>
+                <a href="turnos.html" class="btn-link">Abrir agenda completa →</a>
+            </div>
+
+            <div class="tabla-responsiva">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha y Hora</th>
+                            <th>Paciente</th>
+                            <th>Especialista / Práctica</th>
+                            <th>Importe y Pago</th>
+                            <th>Estado</th>
+                            <th>Acciones Rápidas</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-inicio-turnos"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section aria-labelledby="titulo-consultorios">
+            <h2 id="titulo-consultorios" class="titulo-bloque" style="margin-top: 1.5rem;">Estado de Consultorios y Boxes Hoy</h2>
+            <div id="tira-consultorios" class="tira-consultorios"></div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <span><strong>LaPuntaSALUD</strong> · La Punta, San Luis · Sistema de Gestión Clínica</span>
+        <span>Atención de Lunes a Sábado · 07:00 a 21:00 hs</span>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

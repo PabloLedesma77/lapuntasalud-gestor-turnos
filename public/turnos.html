@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaPuntaSALUD | Turnos y Agenda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="turnos">
+    <header class="navbar">
+        <a href="index.html" class="nav-marca">
+            <div class="logo-icono">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M12 2v20M2 12h20" stroke="#38bdf8"/>
+                    <circle cx="12" cy="12" r="9" stroke="#f59e0b" stroke-width="1.5"/>
+                </svg>
+            </div>
+            <div>
+                <span class="marca-titulo">LaPunta<strong>SALUD</strong></span>
+                <span class="marca-subtitulo">San Luis · Gestión Clínica Integral</span>
+            </div>
+        </a>
+
+        <nav class="nav-menu" aria-label="Menú principal">
+            <ul>
+                <li><a href="index.html" class="nav-link">Inicio</a></li>
+
+                <li class="nav-item-drop">
+                    <a href="turnos.html" class="nav-link activo">Turnos y Agenda <span class="flecha-drop">▾</span></a>
+                    <div class="dropdown-menu">
+                        <a href="turnos.html#form-turno">+ Nuevo Turno <small>Registrar reserva y emitir ticket</small></a>
+                        <div class="dropdown-sep"></div>
+                        <a href="turnos.html?tiempo=hoy">Turnos de Hoy <small>Pacientes agendados en la fecha</small></a>
+                        <a href="turnos.html?estado=Pendiente">Pendientes de Confirmar <small>Citas aguardando validación</small></a>
+                        <a href="turnos.html">Agenda Completa <small>Todos los turnos registrados</small></a>
+                    </div>
+                </li>
+
+                <li class="nav-item-drop">
+                    <a href="especialistas.html" class="nav-link">Especialistas <span class="flecha-drop">▾</span></a>
+                    <div class="dropdown-menu">
+                        <a href="especialistas.html">Cartilla Completa <small>Todos los profesionales y consultorios</small></a>
+                        <div class="dropdown-sep"></div>
+                        <a href="especialistas.html?grupo=medicos">Consultorios Médicos <small>Clínica, Neurología, Cirugía y más</small></a>
+                        <a href="especialistas.html?grupo=enfermeria">Enfermería y Prácticas <small>Inyectables, curaciones y controles</small></a>
+                        <a href="especialistas.html#nomenclador">Nomenclador de Precios <small>Aranceles y cotizador por cobertura</small></a>
+                    </div>
+                </li>
+
+                <li class="nav-item-drop">
+                    <a href="pacientes.html" class="nav-link">Pacientes <span class="flecha-drop">▾</span></a>
+                    <div class="dropdown-menu">
+                        <a href="pacientes.html">Padrón de Pacientes <small>Listado general e historial clínico</small></a>
+                        <a href="pacientes.html?focus=buscar">Buscar por DNI <small>Consulta rápida de ficha</small></a>
+                    </div>
+                </li>
+
+                <li><a href="estadisticas.html" class="nav-link">Estadísticas y Caja</a></li>
+                <li><a href="turnos.html#form-turno" class="nav-cta">+ Reservar Turno</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-usuario">
+            <input type="search" id="buscador-global" class="buscador-global" placeholder="Buscar DNI o apellido..." aria-label="Búsqueda rápida">
+            <div class="reloj-box">
+                <span id="fecha-actual">--/--/----</span>
+                <strong id="reloj-actual">00:00 ART</strong>
+            </div>
+            <div class="user-menu-wrap">
+                <button type="button" class="avatar-admin" aria-label="Menú de recepción">AD</button>
+                <div class="user-dropdown">
+                    <strong>Recepción Central</strong>
+                    <p>Conexión activa · Base clínica en línea</p>
+                    <a href="estadisticas.html" class="btn-mini-panel">Ver cierre de caja →</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor-app">
+        <div class="cabecera-pagina">
+            <div>
+                <h1>Gestión de Turnos y Recepción</h1>
+                <p>Ingresá el DNI para recuperar pacientes registrados, elegí la práctica y seleccioná un horario disponible.</p>
+            </div>
+        </div>
+
+        <div class="grid-trabajo">
+            <section class="panel-oscuro">
+                <div class="panel-header">
+                    <div>
+                        <h2>Nueva Reserva</h2>
+                        <h6>Asignación de consultorio y cálculo de arancel</h6>
+                    </div>
+                </div>
+
+                <div id="mensaje-alerta" class="alerta oculto"></div>
+
+                <form id="form-turno" novalidate>
+                    <div class="grupo-campo">
+                        <div class="label-con-estado">
+                            <label for="dni">DNI del Paciente *</label>
+                            <span id="estado-dni" class="hint-dni">Ingresá 7 u 8 dígitos</span>
+                        </div>
+                        <input type="text" id="dni" placeholder="Ej: 38123456" maxlength="8" required>
+                    </div>
+
+                    <div class="fila-doble">
+                        <div class="grupo-campo">
+                            <label for="nombre">Nombre *</label>
+                            <input type="text" id="nombre" placeholder="Ej: Juan" required>
+                        </div>
+                        <div class="grupo-campo">
+                            <label for="apellido">Apellido *</label>
+                            <input type="text" id="apellido" placeholder="Ej: Rodríguez" required>
+                        </div>
+                    </div>
+
+                    <div class="fila-doble">
+                        <div class="grupo-campo">
+                            <label for="telefono">Teléfono / WhatsApp *</label>
+                            <input type="tel" id="telefono" placeholder="Ej: 2664112233" required>
+                        </div>
+                        <div class="grupo-campo">
+                            <label for="email">Email (Opcional)</label>
+                            <input type="email" id="email" placeholder="paciente@mail.com">
+                        </div>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="profesional">Especialista *</label>
+                        <select id="profesional" required>
+                            <option value="">Cargando especialistas...</option>
+                        </select>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="prestacion">Intervención / Tipo de Servicio *</label>
+                        <select id="prestacion" disabled required>
+                            <option value="">Primero elegí un especialista...</option>
+                        </select>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="fecha">Fecha del Turno *</label>
+                        <input type="date" id="fecha" required>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <div class="label-con-estado">
+                            <label>Horarios Disponibles *</label>
+                            <span id="horario-elegido-badge" class="hint-dni">Sin seleccionar</span>
+                        </div>
+                        <input type="hidden" id="hora" required>
+                        <div id="contenedor-horarios" class="grid-horarios">
+                            <p class="texto-vacio-horarios">Elegí especialista y fecha para ver los turnos libres.</p>
+                        </div>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="medio-pago">Medio de Pago / Cobertura *</label>
+                        <select id="medio-pago" required>
+                            <option value="">Cargando medios de pago...</option>
+                        </select>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="observaciones">Observaciones / Orden Médica (Opcional)</label>
+                        <input type="text" id="observaciones" placeholder="Ej: Trae orden de aplicación IM / Ayuno 8 hs" maxlength="250">
+                    </div>
+
+                    <div id="caja-presupuesto" class="caja-presupuesto">
+                        <h4>Presupuesto Estimado</h4>
+                        <div class="fila-presupuesto">
+                            <span>Arancel base de la práctica:</span>
+                            <strong id="pres-base">$0</strong>
+                        </div>
+                        <div class="fila-presupuesto">
+                            <span>Ajuste por medio de pago:</span>
+                            <strong id="pres-ajuste">$0 (0%)</strong>
+                        </div>
+                        <div class="fila-presupuesto total">
+                            <span>Total Final a Abonar:</span>
+                            <strong id="pres-total">$0</strong>
+                        </div>
+                    </div>
+
+                    <div class="botones-form">
+                        <button type="submit" class="btn-primario">Registrar y Emitir Ticket</button>
+                        <button type="button" id="btn-limpiar-form" class="btn-secundario">Limpiar</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel-oscuro">
+                <div class="panel-header wrap">
+                    <div>
+                        <h2>Agenda de Turnos</h2>
+                        <h6 id="resumen-filtro-agenda">Mostrando todos los turnos registrados</h6>
+                    </div>
+
+                    <div class="controles-filtro">
+                        <input
+                            type="search"
+                            id="buscador"
+                            class="input-buscador"
+                            placeholder="Buscar DNI, paciente o médico..."
+                        >
+                        <select id="filtro-tiempo" aria-label="Filtrar por período">
+                            <option value="Todos">Todas las fechas</option>
+                            <option value="Hoy">Solo Hoy</option>
+                            <option value="Proximos">Próximos turnos</option>
+                            <option value="Pasados">Fechas anteriores</option>
+                        </select>
+                        <select id="filtro-especialidad" aria-label="Filtrar por especialidad">
+                            <option value="Todas">Todas las especialidades</option>
+                        </select>
+                        <select id="filtro-estado" aria-label="Filtrar por estado">
+                            <option value="Todos">Todos los estados</option>
+                            <option value="Pendiente">Pendientes</option>
+                            <option value="Confirmado">Confirmados</option>
+                            <option value="Atendido">Atendidos</option>
+                            <option value="Cancelado">Cancelados</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tabla-responsiva">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha y Hora</th>
+                                <th>Paciente</th>
+                                <th>Especialista / Intervención</th>
+                                <th>Pago y Monto</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-turnos"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal de Comprobante Imprimible -->
+    <div id="modal-ticket" class="modal-overlay oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-ticket">
+        <div class="ticket-box">
+            <div class="ticket-header">
+                <div>
+                    <span class="ticket-marca">LaPuntaSALUD</span>
+                    <h3 id="titulo-ticket">Comprobante de Reserva</h3>
+                </div>
+                <strong id="ticket-codigo" class="ticket-codigo">#LPS-0001</strong>
+            </div>
+
+            <div id="ticket-contenido" class="ticket-cuerpo"></div>
+
+            <div class="ticket-acciones no-print">
+                <button type="button" class="btn-primario" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+                <button type="button" class="btn-secundario" onclick="cerrarModalTicket()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Reprogramación -->
+    <div id="modal-reprogramar" class="modal-overlay oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-reprog">
+        <div class="modal-card-oscura">
+            <div class="panel-header">
+                <div>
+                    <h3 id="titulo-reprog">Reprogramar Turno</h3>
+                    <p id="reprog-info">Seleccioná el nuevo día y horario disponible</p>
+                </div>
+            </div>
+
+            <div id="reprog-alerta" class="alerta oculto"></div>
+
+            <div class="grupo-campo">
+                <label for="reprog-fecha">Nueva Fecha *</label>
+                <input type="date" id="reprog-fecha">
+            </div>
+
+            <div class="grupo-campo">
+                <div class="label-con-estado">
+                    <label>Horarios Libres del Especialista *</label>
+                    <span id="reprog-badge-hora" class="hint-dni">Sin seleccionar</span>
+                </div>
+                <input type="hidden" id="reprog-hora">
+                <div id="reprog-horarios" class="grid-horarios">
+                    <p class="texto-vacio-horarios">Elegí una fecha para ver los horarios disponibles.</p>
+                </div>
+            </div>
+
+            <div class="botones-form" style="margin-top: 1.1rem;">
+                <button type="button" id="btn-confirmar-reprog" class="btn-primario">Guardar Nuevo Horario</button>
+                <button type="button" class="btn-secundario" onclick="cerrarModalReprogramar()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="pie">
+        <span><strong>LaPuntaSALUD</strong> · La Punta, San Luis · Sistema de Gestión Clínica</span>
+        <span>Atención de Lunes a Sábado · 07:00 a 21:00 hs</span>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

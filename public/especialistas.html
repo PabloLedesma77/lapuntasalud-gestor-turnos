@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaPuntaSALUD | Especialistas y Nomenclador</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="especialistas">
+    <header class="navbar">
+        <a href="index.html" class="nav-marca">
+            <div class="logo-icono">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M12 2v20M2 12h20" stroke="#38bdf8"/>
+                    <circle cx="12" cy="12" r="9" stroke="#f59e0b" stroke-width="1.5"/>
+                </svg>
+            </div>
+            <div>
+                <span class="marca-titulo">LaPunta<strong>SALUD</strong></span>
+                <span class="marca-subtitulo">San Luis · Gestión Clínica Integral</span>
+            </div>
+        </a>
+
+        <nav class="nav-menu" aria-label="Menú principal">
+            <ul>
+                <li><a href="index.html" class="nav-link">Inicio</a></li>
+
+                <li class="nav-item-drop">
+                    <a href="turnos.html" class="nav-link">Turnos y Agenda <span class="flecha-drop">▾</span></a>
+                    <div class="dropdown-menu">
+                        <a href="turnos.html#form-turno">+ Nuevo Turno <small>Registrar reserva y emitir ticket</small></a>
+                        <div class="dropdown-sep"></div>
+                        <a href="turnos.html?tiempo=hoy">Turnos de Hoy <small>Pacientes agendados en la fecha</small></a>
+                        <a href="turnos.html?estado=Pendiente">Pendientes de Confirmar <small>Citas aguardando validación</small></a>
+                        <a href="turnos.html">Agenda Completa <small>Todos los turnos registrados</small></a>
+                    </div>
+                </li>
+
+                <li class="nav-item-drop">
+                    <a href="especialistas.html" class="nav-link activo">Especialistas <span class="flecha-drop">▾</span></a>
+                    <div class="dropdown-menu">
+                        <a href="especialistas.html">Cartilla Completa <small>Todos los profesionales y consultorios</small></a>
+                        <div class="dropdown-sep"></div>
+                        <a href="especialistas.html?grupo=medicos">Consultorios Médicos <small>Clínica, Neurología, Cirugía y más</small></a>
+                        <a href="especialistas.html?grupo=enfermeria">Enfermería y Prácticas <small>Inyectables, curaciones y controles</small></a>
+                        <a href="especialistas.html#nomenclador">Nomenclador de Precios <small>Aranceles y cotizador por cobertura</small></a>
+                    </div>
+                </li>
+
+                <li class="nav-item-drop">
+                    <a href="pacientes.html" class="nav-link">Pacientes <span class="flecha-drop">▾</span></a>
+                    <div class="dropdown-menu">
+                        <a href="pacientes.html">Padrón de Pacientes <small>Listado general e historial clínico</small></a>
+                        <a href="pacientes.html?focus=buscar">Buscar por DNI <small>Consulta rápida de ficha</small></a>
+                    </div>
+                </li>
+
+                <li><a href="estadisticas.html" class="nav-link">Estadísticas y Caja</a></li>
+                <li><a href="turnos.html#form-turno" class="nav-cta">+ Reservar Turno</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-usuario">
+            <input type="search" id="buscador-global" class="buscador-global" placeholder="Buscar DNI o apellido..." aria-label="Búsqueda rápida">
+            <div class="reloj-box">
+                <span id="fecha-actual">--/--/----</span>
+                <strong id="reloj-actual">00:00 ART</strong>
+            </div>
+            <div class="user-menu-wrap">
+                <button type="button" class="avatar-admin" aria-label="Menú de recepción">AD</button>
+                <div class="user-dropdown">
+                    <strong>Recepción Central</strong>
+                    <p>Conexión activa · Base clínica en línea</p>
+                    <a href="estadisticas.html" class="btn-mini-panel">Ver cierre de caja →</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor-app">
+        <div class="cabecera-pagina">
+            <div>
+                <h1>Cartilla de Especialistas y Nomenclador</h1>
+                <p>Días de atención, consultorios asignados y aranceles vigentes por especialidad.</p>
+            </div>
+        </div>
+
+        <section aria-labelledby="titulo-staff">
+            <h2 id="titulo-staff" class="titulo-bloque">Profesionales y Consultorios Habilitados</h2>
+
+            <div class="barra-filtros-staff" id="filtros-staff">
+                <button type="button" class="btn-filtro-pill activo" data-filtro="todos">Todos los profesionales</button>
+                <button type="button" class="btn-filtro-pill" data-filtro="medicos">Consultorios Médicos</button>
+                <button type="button" class="btn-filtro-pill" data-filtro="enfermeria">Enfermería</button>
+                <button type="button" class="btn-filtro-pill" data-filtro="manana">Turno Mañana</button>
+                <button type="button" class="btn-filtro-pill" data-filtro="tarde">Turno Tarde</button>
+            </div>
+
+            <div id="grid-especialistas-completo" class="grid-cards-staff"></div>
+        </section>
+
+        <section id="nomenclador" class="panel-oscuro" style="margin-top: 2.2rem;" aria-labelledby="titulo-nomenclador">
+            <div class="panel-header wrap">
+                <div>
+                    <h2 id="titulo-nomenclador">Nomenclador de Intervenciones y Servicios</h2>
+                    <p>Cotizá al instante según la forma de pago o cobertura del paciente</p>
+                </div>
+                <div>
+                    <label for="selector-cobertura-nomenclador" style="margin-right: 0.45rem;">Simular valores:</label>
+                    <select id="selector-cobertura-nomenclador">
+                        <option value="0">Arancel Base (0%)</option>
+                        <option value="-10">Efectivo (-10% Descuento)</option>
+                        <option value="-30">Obra Social DOSEP (-30%)</option>
+                        <option value="15">Crédito 3 Cuotas (+15%)</option>
+                    </select>
+                </div>
+            </div>
+            <div id="grid-nomenclador" class="grid-nomenclador"></div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <span><strong>LaPuntaSALUD</strong> · La Punta, San Luis · Sistema de Gestión Clínica</span>
+        <span>Atención de Lunes a Sábado · 07:00 a 21:00 hs</span>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

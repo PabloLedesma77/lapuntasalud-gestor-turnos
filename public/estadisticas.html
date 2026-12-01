@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaPuntaSALUD | Estadísticas y Caja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="estadisticas">
+    <header class="navbar">
+        <a href="index.html" class="nav-marca">
+            <div class="logo-icono">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M12 2v20M2 12h20" stroke="#38bdf8"/>
+                    <circle cx="12" cy="12" r="9" stroke="#f59e0b" stroke-width="1.5"/>
+                </svg>
+            </div>
+            <div>
+                <span class="marca-titulo">LaPunta<strong>SALUD</strong></span>
+                <span class="marca-subtitulo">San Luis · Gestión Clínica Integral</span>
+            </div>
+        </a>
+
+        <nav class="nav-menu" aria-label="Menú principal">
+            <ul>
+                <li><a href="index.html" class="nav-link">Inicio</a></li>
+
+                <li class="nav-item-drop">
+                    <a href="turnos.html" class="nav-link">Turnos y Agenda <span class="flecha-drop">▾</span></a>
+                    <div class="dropdown-menu">
+                        <a href="turnos.html#form-turno">+ Nuevo Turno <small>Registrar reserva y emitir ticket</small></a>
+                        <div class="dropdown-sep"></div>
+                        <a href="turnos.html?tiempo=hoy">Turnos de Hoy <small>Pacientes agendados en la fecha</small></a>
+                        <a href="turnos.html?estado=Pendiente">Pendientes de Confirmar <small>Citas aguardando validación</small></a>
+                        <a href="turnos.html">Agenda Completa <small>Todos los turnos registrados</small></a>
+                    </div>
+                </li>
+
+                <li class="nav-item-drop">
+                    <a href="especialistas.html" class="nav-link">Especialistas <span class="flecha-drop">▾</span></a>
+                    <div class="dropdown-menu">
+                        <a href="especialistas.html">Cartilla Completa <small>Todos los profesionales y consultorios</small></a>
+                        <div class="dropdown-sep"></div>
+                        <a href="especialistas.html?grupo=medicos">Consultorios Médicos <small>Clínica, Neurología, Cirugía y más</small></a>
+                        <a href="especialistas.html?grupo=enfermeria">Enfermería y Prácticas <small>Inyectables, curaciones y controles</small></a>
+                        <a href="especialistas.html#nomenclador">Nomenclador de Precios <small>Aranceles y cotizador por cobertura</small></a>
+                    </div>
+                </li>
+
+                <li class="nav-item-drop">
+                    <a href="pacientes.html" class="nav-link">Pacientes <span class="flecha-drop">▾</span></a>
+                    <div class="dropdown-menu">
+                        <a href="pacientes.html">Padrón de Pacientes <small>Listado general e historial clínico</small></a>
+                        <a href="pacientes.html?focus=buscar">Buscar por DNI <small>Consulta rápida de ficha</small></a>
+                    </div>
+                </li>
+
+                <li><a href="estadisticas.html" class="nav-link activo">Estadísticas y Caja</a></li>
+                <li><a href="turnos.html#form-turno" class="nav-cta">+ Reservar Turno</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-usuario">
+            <input type="search" id="buscador-global" class="buscador-global" placeholder="Buscar DNI o apellido..." aria-label="Búsqueda rápida">
+            <div class="reloj-box">
+                <span id="fecha-actual">--/--/----</span>
+                <strong id="reloj-actual">00:00 ART</strong>
+            </div>
+            <div class="user-menu-wrap">
+                <button type="button" class="avatar-admin" aria-label="Menú de recepción">AD</button>
+                <div class="user-dropdown">
+                    <strong>Recepción Central</strong>
+                    <p>Conexión activa · Base clínica en línea</p>
+                    <a href="estadisticas.html" class="btn-mini-panel">Ver cierre de caja →</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor-app">
+        <div class="cabecera-pagina">
+            <div>
+                <h1>Estadísticas Operativas y Balance de Caja</h1>
+                <p>Distribución de demanda por especialidad, estado de agenda e ingresos según medio de pago.</p>
+            </div>
+            <div>
+                <label for="filtro-periodo-est" style="margin-right: 0.45rem;">Período:</label>
+                <select id="filtro-periodo-est">
+                    <option value="historico">Histórico Completo</option>
+                    <option value="mes">Solo Mes Actual</option>
+                </select>
+            </div>
+        </div>
+
+        <section class="grid-kpis" aria-label="Resumen financiero">
+            <article class="kpi-card borde-verde">
+                <div>
+                    <span class="kpi-label">Recaudado Validado</span>
+                    <strong id="est-recaudado" class="kpi-numero">$0</strong>
+                    <span id="est-recaudado-det" class="kpi-detalle">0 turnos confirmados/atendidos</span>
+                </div>
+                <div class="kpi-badge-icon verde">💵</div>
+            </article>
+
+            <article class="kpi-card borde-ambar">
+                <div>
+                    <span class="kpi-label">Proyectado Pendiente</span>
+                    <strong id="est-pendiente" class="kpi-numero">$0</strong>
+                    <span id="est-pendiente-det" class="kpi-detalle">0 citas por confirmar</span>
+                </div>
+                <div class="kpi-badge-icon ambar">📈</div>
+            </article>
+
+            <article class="kpi-card borde-azul">
+                <div>
+                    <span class="kpi-label">Descuentos Otorgados</span>
+                    <strong id="est-descuentos" class="kpi-numero">$0</strong>
+                    <span class="kpi-detalle">Bonificaciones efectivo y DOSEP</span>
+                </div>
+                <div class="kpi-badge-icon azul">🏷️</div>
+            </article>
+
+            <article class="kpi-card borde-violeta">
+                <div>
+                    <span class="kpi-label">Recargos Financiación</span>
+                    <strong id="est-recargos" class="kpi-numero">$0</strong>
+                    <span class="kpi-detalle">Intereses por crédito en cuotas</span>
+                </div>
+                <div class="kpi-badge-icon violeta">💳</div>
+            </article>
+        </section>
+
+        <section class="grid-dos-columnas" aria-label="Gráficos de actividad">
+            <article class="panel-oscuro">
+                <div class="panel-header">
+                    <div>
+                        <h2>Demanda por Especialidad</h2>
+                        <p>Turnos activos distribuidos según área médica</p>
+                    </div>
+                    <span class="tag-info">Barras</span>
+                </div>
+                <div class="contenedor-canvas">
+                    <canvas id="grafico-especialidades"></canvas>
+                </div>
+            </article>
+
+            <article class="panel-oscuro">
+                <div class="panel-header">
+                    <div>
+                        <h2>Estado de la Agenda</h2>
+                        <p>Proporción de confirmados, atendidos, pendientes y cancelados</p>
+                    </div>
+                    <span class="tag-info">Circular</span>
+                </div>
+                <div class="contenedor-canvas">
+                    <canvas id="grafico-estados"></canvas>
+                </div>
+            </article>
+        </section>
+
+        <section class="grid-dos-columnas" aria-label="Ingresos y ocupación">
+            <article class="panel-oscuro">
+                <div class="panel-header">
+                    <div>
+                        <h2>Ingresos por Medio de Pago</h2>
+                        <p>Facturación acumulada según forma de cobro</p>
+                    </div>
+                    <span class="tag-info">Caja</span>
+                </div>
+                <div class="contenedor-canvas">
+                    <canvas id="grafico-medios-pago"></canvas>
+                </div>
+            </article>
+
+            <article class="panel-oscuro">
+                <div class="panel-header">
+                    <div>
+                        <h2>Ocupación por Especialista</h2>
+                        <p>Carga de pacientes asignados por consultorio</p>
+                    </div>
+                    <a href="especialistas.html" class="btn-link">Ver staff →</a>
+                </div>
+                <div id="timeline-especialistas" class="timeline-lista"></div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <span><strong>LaPuntaSALUD</strong> · La Punta, San Luis · Sistema de Gestión Clínica</span>
+        <span>Atención de Lunes a Sábado · 07:00 a 21:00 hs</span>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
